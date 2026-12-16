@@ -4,8 +4,6 @@ import 'package:provider/provider.dart';
 import '../core/theme.dart';
 import '../providers/app_provider.dart';
 import '../widgets/brand_logo.dart';
-import 'user_shell.dart';
-import 'admin_shell.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -20,12 +18,9 @@ class _SplashScreenState extends State<SplashScreen> {
     Future.delayed(const Duration(milliseconds: 900), () {
       if (!mounted) return;
       final p = context.read<AppProvider>();
-      Navigator.pushReplacement(
+      Navigator.pushReplacementNamed(
         context,
-        MaterialPageRoute(
-          builder: (_) =>
-              p.hasOnboarded ? const AuthScreen() : const OnboardingScreen(),
-        ),
+        p.hasOnboarded ? '/auth' : '/onboarding',
       );
     });
   }
@@ -147,10 +142,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       setState(() => page++);
                     else {
                       context.read<AppProvider>().completeOnboarding();
-                      Navigator.pushReplacement(
-                        context,
-                        MaterialPageRoute(builder: (_) => const AuthScreen()),
-                      );
+                      Navigator.pushReplacementNamed(context, '/auth');
                     }
                   },
                   child: Text(
@@ -191,11 +183,9 @@ class _AuthScreenState extends State<AuthScreen> {
       email: email.text,
       role: admin ? 'admin' : 'user',
     );
-    Navigator.pushReplacement(
+    Navigator.pushReplacementNamed(
       context,
-      MaterialPageRoute(
-        builder: (_) => admin ? const AdminShell() : const UserShell(),
-      ),
+      admin ? '/admin' : '/jobs',
     );
   }
 
