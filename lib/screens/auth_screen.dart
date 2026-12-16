@@ -183,10 +183,7 @@ class _AuthScreenState extends State<AuthScreen> {
       email: email.text,
       role: admin ? 'admin' : 'user',
     );
-    Navigator.pushReplacementNamed(
-      context,
-      admin ? '/admin' : '/jobs',
-    );
+    Navigator.pushReplacementNamed(context, admin ? '/admin' : '/jobs');
   }
 
   @override

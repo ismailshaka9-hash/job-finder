@@ -1,5 +1,4 @@
 ﻿{
-  "buildCommand": "bash scripts/build-vercel.sh",
   "outputDirectory": "build/web",
   "framework": null,
   "rewrites": [
